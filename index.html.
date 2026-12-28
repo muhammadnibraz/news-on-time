@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News on Time</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fc; color: #202124; }
+    header { background: white; padding: 20px; border-bottom: 1px solid #dadce0; }
+    h1 { margin: 0; color: #1a73e8; }
+    main { max-width: 900px; margin: auto; padding: 24px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { border: 0; border-radius: 20px; padding: 10px 16px; cursor: pointer; }
+    button[aria-pressed="true"] { background: #1a73e8; color: white; }
+    article { background: white; border-radius: 16px; padding: 24px; margin-top: 24px; }
+    footer { margin-top: 32px; color: #5f6368; }
+  </style>
+</head>
+<body>
+  <header><h1>News on Time</h1><p>Your world. Your news. Your time.</p></header>
+  <main>
+    <nav aria-label="News sections">
+      <button aria-pressed="true">Technology</button>
+      <button aria-pressed="false">International</button>
+      <button aria-pressed="false">Politics</button>
+      <button aria-pressed="false">Wars &amp; Conflicts</button>
+    </nav>
+    <article>
+      <h2 id="section">Technology</h2>
+      <p>News feeds haven’t been connected yet. Headlines will appear here once they’re set up.</p>
+    </article>
+    <footer>Created by Muhammad Nibraz</footer>
+  </main>
+  <script>
+    document.querySelectorAll('nav button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        document.getElementById('section').textContent = button.textContent;
+      });
+    });
+  </script>
+</body>
+</html> 
